@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mcpcheck": {
+      "command": "npx",
+      "args": ["-y", "github:mcpcheck-net/mcpcheck-mcp"]
+    }
+  }
+}
