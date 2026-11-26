@@ -1,0 +1,19 @@
+{
+  "name": "mcpcheck-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for mcpcheck.net: find an MCP server for a task and read its security checks before you install it.",
+  "type": "module",
+  "bin": { "mcpcheck-mcp": "index.js" },
+  "main": "index.js",
+  "files": ["index.js"],
+  "scripts": { "test": "node test.js" },
+  "keywords": ["mcp", "model-context-protocol", "mcp-server", "security", "directory", "claude"],
+  "homepage": "https://mcpcheck.net",
+  "repository": { "type": "git", "url": "git+https://github.com/mcpcheck-net/mcpcheck-mcp.git" },
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
+  }
+}
