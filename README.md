@@ -1,5 +1,7 @@
 # MCPCheck MCP server
 
+[![mcpcheck-mcp MCP server](https://glama.ai/mcp/servers/mcpcheck-net/mcpcheck-mcp/badges/score.svg)](https://glama.ai/mcp/servers/mcpcheck-net/mcpcheck-mcp)
+
 Check an MCP server before you install it, from inside Claude, Cursor or VS Code.
 
 This server connects your client to [MCPCheck](https://mcpcheck.net), a free directory of 19,000+ MCP servers from the official MCP Registry. Each one is run through the same security checks. Ask for a server by what it should do, then read its report before you add it to your config.
