@@ -36,13 +36,20 @@ server.registerTool('search_mcp_servers', {
 
 server.registerTool('check_mcp_server', {
   title: 'Check an MCP server',
-  description: 'Security report for one MCP server before you install it: each check (source linked, version pinned, secrets requested, install scripts, code red flags, tool poisoning and more) as pass/warn/fail/info, a 0-100 health score, the keys it asks for and ready-made install configs. Accepts a slug from search_mcp_servers, a registry name like io.github.owner/name, or a server name to look up. Scanned is not the same as safe: nothing is executed, so run-time behaviour is not caught.',
+  description: 'Security report for one MCP server before you install it: each check (source linked, version pinned, secrets requested, install scripts, code red flags, tool poisoning and more) as pass/warn/fail/info, a 0-100 health score, the keys it asks for and ready-made install configs. Accepts a slug from search_mcp_servers, a registry name like io.github.owner/name, or an mcpcheck.net server URL; anything else returns the closest slugs to choose from. Scanned is not the same as safe: nothing is executed, so run-time behaviour is not caught.',
   inputSchema: { server: z.string().min(2).describe('Slug, registry name or server name') },
   annotations: { readOnlyHint: true, openWorldHint: true },
 }, async ({ server: q }) => {
-  let s = await get(`/data/servers/${toSlug(q)}.json`);
-  if (!s) { const [hit] = await search(q); if (hit) s = await get(`/data/servers/${hit[0]}.json`); }
-  if (!s) return text(`No MCP server found for "${q}". Use search_mcp_servers first.`);
+  const s = await get(`/data/servers/${toSlug(q)}.json`);
+  if (!s) {
+    // No exact match: offer the closest servers instead of guessing, since search always returns something.
+    const hits = await search(q);
+    return text({
+      note: NOTE,
+      notFound: `No server is listed as "${q}". Call check_mcp_server again with one of these slugs if it is the one you meant.`,
+      closest: hits.slice(0, 5).map(([slug, score, title]) => ({ slug, title, score })),
+    });
+  }
   return text({
     note: NOTE,
     page: `${BASE}/servers/${s.slug}/`,

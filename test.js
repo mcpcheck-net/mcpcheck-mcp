@@ -10,5 +10,7 @@ const hits = JSON.parse((await c.callTool({ name: 'search_mcp_servers', argument
 assert.ok(hits.results.length > 0);
 const rep = JSON.parse((await c.callTool({ name: 'check_mcp_server', arguments: { server: 'io.github.CloudCorpRecords/repoport' } })).content[0].text);
 assert.ok(rep.checks.length > 3 && rep.install.length > 0);
+const miss = JSON.parse((await c.callTool({ name: 'check_mcp_server', arguments: { server: 'zzzz-does-not-exist' } })).content[0].text);
+assert.ok(miss.notFound && !miss.checks && miss.closest.length > 0); // never passes off a guess as the report
 console.log('ok', hits.results[0].slug, rep.healthScore);
 await c.close();
